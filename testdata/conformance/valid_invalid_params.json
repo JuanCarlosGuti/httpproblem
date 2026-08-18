@@ -1,0 +1,1 @@
+{"type":"about:blank","title":"Unprocessable Entity","status":422,"detail":"the request body failed validation","invalid-params":[{"name":"age","reason":"must be a positive integer"},{"name":"color","reason":"must be one of green, red or blue"}]}

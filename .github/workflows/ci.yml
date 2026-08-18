@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          check-latest: true
+
+      # gofmt + go vet + go test ./...
+      # Sin Docker y sin red: el modulo no tiene dependencias.
+      - name: check
+        run: make check
+
+      - name: race
+        run: make race
+
+      # Puerta de cobertura en COVER_MIN (90 %). Ver README, seccion
+      # "Cobertura".
+      - name: cover
+        run: make cover

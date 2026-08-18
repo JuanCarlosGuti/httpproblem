@@ -1,0 +1,38 @@
+# Compilados y artefactos de build
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Binarios de test y perfiles
+*.test
+*.out
+coverage.out
+coverage.html
+*.prof
+cpu.prof
+mem.prof
+
+# Directorio de trabajo del fuzzing (los corpus minimizados que SI se versionan
+# viven en testdata/fuzz y se agregan a mano con `git add -f`)
+/testdata/fuzz/**/*
+!/testdata/fuzz/**/*.txt
+
+# Cache y workspaces de Go
+/vendor/
+go.work
+go.work.sum
+
+# Editores y sistema operativo
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Variables de entorno locales: nunca deben llegar al repo
+.env
+.env.*
